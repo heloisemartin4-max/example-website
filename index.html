@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trip — A Journey to Share</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow" id="hero-eyebrow">A journey to share with family</p>
+      <h1 class="hero__title" id="hero-title">My Trip</h1>
+      <p class="hero__subtitle" id="hero-subtitle">Click on a place on the map to discover my story</p>
+      <a href="#map-section" class="hero__cta">Explore the journey</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro-section">
+      <div class="intro__inner">
+        <p class="intro__text" id="intro-text"></p>
+      </div>
+    </section>
+
+    <section class="map-section" id="map-section">
+      <div class="map-section__header">
+        <h2>Places I visited</h2>
+        <p>Tap a pin on the map or choose a stop below</p>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-container">
+          <div id="map"></div>
+        </div>
+
+        <aside class="places-list" id="places-list" aria-label="Trip stops"></aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="story-panel" id="story-panel" aria-hidden="true">
+    <div class="story-panel__backdrop" id="story-backdrop"></div>
+    <article class="story-panel__content" role="dialog" aria-labelledby="story-title">
+      <button class="story-panel__close" id="story-close" aria-label="Close story">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="story-panel__gallery" id="story-gallery"></div>
+
+      <div class="story-panel__body">
+        <p class="story-panel__meta" id="story-meta"></p>
+        <h2 class="story-panel__title" id="story-title"></h2>
+        <div class="story-panel__story" id="story-body"></div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <p>Made with love for my family &hearts;</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
