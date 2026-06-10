@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>My Trip — A Journey to Share</title>
+  <title>Hélo en Asie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -15,10 +15,10 @@
   <header class="hero">
     <div class="hero__overlay"></div>
     <div class="hero__content">
-      <p class="hero__eyebrow" id="hero-eyebrow">A journey to share with family</p>
-      <h1 class="hero__title" id="hero-title">My Trip</h1>
-      <p class="hero__subtitle" id="hero-subtitle">Click on a place on the map to discover my story</p>
-      <a href="#map-section" class="hero__cta">Explore the journey</a>
+      <p class="hero__eyebrow" id="hero-eyebrow"></p>
+      <h1 class="hero__title" id="hero-title">Hélo en Asie</h1>
+      <p class="hero__subtitle" id="hero-subtitle"></p>
+      <a href="#map-section" class="hero__cta">Explorer la carte</a>
     </div>
   </header>
 
@@ -31,24 +31,37 @@
 
     <section class="map-section" id="map-section">
       <div class="map-section__header">
-        <h2>Places I visited</h2>
-        <p>Tap a pin on the map or choose a stop below</p>
+        <h2>Ma carte d'Asie</h2>
+        <p id="map-hint">Cliquez sur un pays pour zoomer, puis sur une ville pour lire mon récit</p>
+      </div>
+
+      <div class="map-toolbar">
+        <button class="map-back hidden" id="map-back" type="button">← Retour à l'Asie</button>
+        <p class="map-breadcrumb" id="map-breadcrumb">Asie</p>
       </div>
 
       <div class="map-layout">
         <div class="map-container">
           <div id="map"></div>
         </div>
-
-        <aside class="places-list" id="places-list" aria-label="Trip stops"></aside>
+        <aside class="places-list" id="places-list" aria-label="Destinations"></aside>
       </div>
+    </section>
+
+    <section class="annexes" id="annexes-section">
+      <div class="annexes__header">
+        <h2>Carnets annexes</h2>
+        <p>Rencontres, cours, et autres histoires en dehors des villes</p>
+      </div>
+      <div class="annexes__grid" id="annexes-grid"></div>
     </section>
   </main>
 
+  <!-- Panneau destination -->
   <div class="story-panel" id="story-panel" aria-hidden="true">
     <div class="story-panel__backdrop" id="story-backdrop"></div>
     <article class="story-panel__content" role="dialog" aria-labelledby="story-title">
-      <button class="story-panel__close" id="story-close" aria-label="Close story">
+      <button class="story-panel__close" id="story-close" aria-label="Fermer">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 6L6 18M6 6l12 12"/>
         </svg>
@@ -59,13 +72,44 @@
       <div class="story-panel__body">
         <p class="story-panel__meta" id="story-meta"></p>
         <h2 class="story-panel__title" id="story-title"></h2>
-        <div class="story-panel__story" id="story-body"></div>
+
+        <div class="focus-bar" id="focus-bar"></div>
+
+        <nav class="story-tabs" id="story-tabs" aria-label="Sections du récit">
+          <button class="story-tab story-tab--active" data-tab="history">Histoire</button>
+          <button class="story-tab" data-tab="photos">Photos & ressentis</button>
+          <button class="story-tab" data-tab="artistic">Carnet artistique</button>
+          <button class="story-tab" data-tab="messages">Messages</button>
+        </nav>
+
+        <div class="story-tab-content story-tab-content--active" id="tab-history"></div>
+        <div class="story-tab-content" id="tab-photos"></div>
+        <div class="story-tab-content" id="tab-artistic"></div>
+        <div class="story-tab-content" id="tab-messages"></div>
       </div>
     </article>
   </div>
 
+  <!-- Panneau focus (BBQ, etc.) -->
+  <div class="focus-panel" id="focus-panel" aria-hidden="true">
+    <div class="focus-panel__backdrop" id="focus-backdrop"></div>
+    <article class="focus-panel__content" role="dialog">
+      <button class="focus-panel__close" id="focus-close" aria-label="Fermer">×</button>
+      <div id="focus-content"></div>
+    </article>
+  </div>
+
+  <!-- Panneau annexe -->
+  <div class="annex-panel" id="annex-panel" aria-hidden="true">
+    <div class="annex-panel__backdrop" id="annex-backdrop"></div>
+    <article class="annex-panel__content" role="dialog">
+      <button class="annex-panel__close" id="annex-close" aria-label="Fermer">×</button>
+      <div id="annex-content"></div>
+    </article>
+  </div>
+
   <footer class="footer">
-    <p>Made with love for my family &hearts;</p>
+    <p>Fait avec amour pour ma famille ♥</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

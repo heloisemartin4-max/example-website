@@ -1,4 +1,4 @@
-# My Trip — Family Story Website
+# Hélo en Asie
 
 An interactive website to share your travel story with family. Click places on a map (or in the sidebar) to read your story and browse photos from each stop.
 
