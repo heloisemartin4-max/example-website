@@ -786,3 +786,49 @@ body {
   .story-panel__title { font-size: 1.5rem; }
   .places-list { grid-template-columns: 1fr; }
 }
+
+/* Flight Paths & Airplane Markers */
+.flight-path {
+  stroke: var(--color-accent);
+  stroke-width: 2.5px;
+  stroke-dasharray: 6, 8;
+  stroke-opacity: 0.85;
+  fill: none;
+  animation: flightFlow 25s linear infinite;
+}
+
+@keyframes flightFlow {
+  from {
+    stroke-dashoffset: 280;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flight-airplane-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.flight-airplane-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.flight-airplane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: transform 0.2s;
+}
+
+.flight-airplane:hover {
+  transform: scale(1.3);
+}

@@ -20,6 +20,7 @@
   let activeCity = null;
   let activeSlide = 0;
   let markers = [];
+  let flightLayers = [];
 
   const map = L.map("map", { scrollWheelZoom: false }).setView([15, 115], 4);
 
@@ -38,10 +39,113 @@
     return d.innerHTML;
   }
 
+  const flightPathsData = [
+    {
+      from: [48.8566, 2.3522], // Paris
+      to: [24.8138, 120.9675], // Hsinchu
+      offsetLat: 15,
+      offsetLng: -5,
+      label: "Vol aller : Paris ➔ Taïwan (20 Fév 2025)"
+    },
+    {
+      from: [24.8138, 120.9675], // Hsinchu
+      to: [12.005, 120.204], // Coron
+      offsetLat: 0,
+      offsetLng: 2.5,
+      label: "Vol aller : Taïwan ➔ Philippines (28 Mars 2025)"
+    },
+    {
+      from: [12.005, 120.204], // Coron
+      to: [24.8138, 120.9675], // Hsinchu
+      offsetLat: 0,
+      offsetLng: -2.5,
+      label: "Vol retour : Philippines ➔ Taïwan (8 Avr 2025)"
+    }
+  ];
+
+  function getBezierPoints(p1, p2, offsetLat, offsetLng, pointsCount = 40) {
+    const lat1 = p1[0], lng1 = p1[1];
+    const lat2 = p2[0], lng2 = p2[1];
+    const midLat = (lat1 + lat2) / 2;
+    const midLng = (lng1 + lng2) / 2;
+    const cLat = midLat + offsetLat;
+    const cLng = midLng + offsetLng;
+    
+    const points = [];
+    for (let i = 0; i <= pointsCount; i++) {
+      const t = i / pointsCount;
+      const lat = (1 - t) * (1 - t) * lat1 + 2 * (1 - t) * t * cLat + t * t * lat2;
+      const lng = (1 - t) * (1 - t) * lng1 + 2 * (1 - t) * t * cLng + t * t * lng2;
+      points.push([lat, lng]);
+    }
+    return points;
+  }
+
+  function getMercatorAngle(pA, pB) {
+    const lat1 = pA[0] * Math.PI / 180;
+    const lng1 = pA[1] * Math.PI / 180;
+    const lat2 = pB[0] * Math.PI / 180;
+    const lng2 = pB[1] * Math.PI / 180;
+    
+    const x1 = lng1;
+    const y1 = Math.log(Math.tan(Math.PI / 4 + lat1 / 2));
+    const x2 = lng2;
+    const y2 = Math.log(Math.tan(Math.PI / 4 + lat2 / 2));
+    
+    return Math.atan2(y1 - y2, x2 - x1) * (180 / Math.PI);
+  }
+
+  function clearFlightPaths() {
+    flightLayers.forEach((layer) => map.removeLayer(layer));
+    flightLayers = [];
+  }
+
+  function drawFlights() {
+    clearFlightPaths();
+    
+    flightPathsData.forEach((flight) => {
+      const points = getBezierPoints(flight.from, flight.to, flight.offsetLat, flight.offsetLng);
+      
+      // Draw curved line
+      const polyline = L.polyline(points, {
+        className: "flight-path",
+        interactive: true
+      }).addTo(map);
+      
+      polyline.bindTooltip(flight.label, { sticky: true });
+      flightLayers.push(polyline);
+      
+      // Draw airplane marker at the middle of the path
+      const midIndex = Math.floor(points.length / 2);
+      const midPoint = points[midIndex];
+      const nextPoint = points[midIndex + 1];
+      const angle = getMercatorAngle(midPoint, nextPoint);
+      
+      const airplaneIcon = L.divIcon({
+        className: "flight-airplane-marker",
+        html: `<div class="flight-airplane-wrapper" style="transform: rotate(${angle}deg);" title="${esc(flight.label)}">
+          <div class="flight-airplane">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--color-accent)">
+              <path d="M21,16V14L13,9V3.5A1.5,1.5 0 0,0 11.5,2A1.5,1.5 0 0,0 10,3.5V9L2,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L21,16Z" transform="rotate(90 12 12)" />
+            </svg>
+          </div>
+        </div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+      
+      const marker = L.marker(midPoint, { icon: airplaneIcon, interactive: true }).addTo(map);
+      marker.bindTooltip(flight.label, { sticky: true });
+      flightLayers.push(marker);
+    });
+  }
+
   function clearMarkers() {
     markers.forEach((m) => map.removeLayer(m));
     markers = [];
+    clearFlightPaths();
   }
+
 
   function addPin(lat, lng, label, onClick, extraClass = "") {
     const marker = L.marker([lat, lng], {
@@ -105,6 +209,8 @@
     countries.forEach((country) => {
       addPin(country.lat, country.lng, country.name, () => zoomToCountry(country), "map-pin--country");
     });
+
+    drawFlights();
 
     map.fitBounds(L.latLngBounds(countries.flatMap((c) => c.bounds)), { padding: [50, 50] });
     renderSidebar();
