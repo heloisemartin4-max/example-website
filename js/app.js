@@ -1,9 +1,15 @@
 (function () {
-  const { eyebrow, title, subtitle, heroImage, intro, countries, annexes } = tripData;
+  const { eyebrow, title, subtitle, wishes, heroImage, intro, countries, annexes } = tripData;
 
   document.getElementById("hero-eyebrow").textContent = eyebrow;
   document.getElementById("hero-title").textContent = title;
   document.getElementById("hero-subtitle").textContent = subtitle;
+  
+  const wishesEl = document.getElementById("hero-wishes");
+  if (wishesEl) {
+    wishesEl.textContent = wishes || "";
+  }
+
   document.getElementById("intro-text").textContent = intro;
   document.querySelector(".hero").style.backgroundImage = `url('${encodeURI(heroImage)}')`;
 
@@ -254,20 +260,6 @@
         cityContent.className = "accordion-city__content";
 
         let galleryHtml = buildGallery(city.images);
-        
-        let artisticHtml = "";
-        if (city.artistic && city.artistic.text) {
-          const paintingsHtml = city.artistic.paintings?.length
-            ? city.artistic.paintings.map((p) => `<img src="${encodeURI(p.src)}" alt="${esc(p.caption || "")}" class="painting" loading="lazy" />`).join("")
-            : "";
-          artisticHtml = `
-            <div class="accordion-city__artistic">
-              <h4>Carnet artistique</h4>
-              <p class="artistic-text">${esc(city.artistic.text)}</p>
-              <div class="paintings">${paintingsHtml}</div>
-            </div>
-          `;
-        }
 
         cityContent.innerHTML = `
           <div class="accordion-city__details">
@@ -282,7 +274,6 @@
             <div class="accordion-city__gallery-wrapper">
               ${galleryHtml}
             </div>
-            ${artisticHtml}
           </div>
         `;
 

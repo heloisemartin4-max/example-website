@@ -81,7 +81,29 @@ body {
   font-size: 1.1rem;
   font-weight: 300;
   opacity: 0.92;
+  margin-bottom: 1.5rem;
+}
+
+.hero__wishes {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--color-accent-soft);
+  margin-top: -0.5rem;
   margin-bottom: 2rem;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  animation: pulseWishes 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseWishes {
+  from {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.03);
+    opacity: 1;
+  }
 }
 
 .hero__cta {
@@ -450,28 +472,41 @@ body {
 .gallery {
   position: relative;
   background: #141210;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
 }
 
 .gallery__track {
   position: relative;
   width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #141210;
 }
 
 .gallery__slide {
-  display: none;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  position: relative;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .gallery__slide--active {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .gallery__slide img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 

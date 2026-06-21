@@ -7,6 +7,7 @@ const tripData = {
   eyebrow: "Voyage 2025",
   title: "Hélo en Asie",
   subtitle: "Un carnet de voyage à partager avec ma famille",
+  wishes: "Bonne fête Papa ❤️",
   heroImage: "images/photo de couverture.jpg",
   intro:
     "Je vous présente mon voyage en Asie à travers ce site internet que j’ai codé avec l’aide de tous les ingénieurs qui m’entourent sur le campus de Hsinchu. J’ai décidé de tirer parti de la particularité inattendue de mon échange : je suis la seule étudiante en commerce. À défaut d’être moquée parce que mes études semblent parfois un peu futiles à mes camarades ingénieurs (c’est de bonne guerre), j’ai au moins appris à créer un site internet ( avec l’IA, vous n’êtes pas dupes). C’est un exercice inédit et stimulant qui me permet de partager mon voyage d’une manière nouvelle, au gré de ma créativité.",
@@ -277,6 +278,72 @@ const tripData = {
             text: "Tainan, c'est l'ancien et le vivant qui coexistent. J'ai envie de peindre ces façades usées par le temps, ces lanternes au crépuscule.",
             paintings: [],
           },
+        },
+        {
+          id: "hualien",
+          name: "Hualien",
+          date: "14 au 16 juin 2025",
+          lat: 23.9756,
+          lng: 121.6046,
+          history:
+            "Hualien est située sur la côte est de Taïwan et constitue la porte d’entrée du célèbre parc national de Taroko, connu pour ses impressionnantes gorges de marbre, ses montagnes abruptes et ses paysages naturels spectaculaires.",
+          feelings:
+            "Début du road trip avec Mliha, Marius, Jana et Olivia (trois Allemands) ainsi que Favour (Nigérian). Nous sommes partis pour 7 jours en voiture à travers le sud de Taïwan. Tous dans la voiture, on écoute les musiques préférées de chacun et on part à l’aventure. Hualien était notre point de départ pour découvrir les gorges de Taroko. Malheureusement, à la suite d’un récent tremblement de terre, la majority des sentiers de randonnée étaient fermés. Malgré cela, nous avons parcouru les routes du parc en voiture et profité de paysages magnifiques entre montagnes et falaises. Nous avons même eu la chance d’apercevoir plusieurs singes au bord de la route.",
+          images: [
+            img("hualien/IMG_5749.jpeg", "Gorges de Taroko"),
+            img("hualien/IMG_5766.jpeg", "Paysages spectaculaires"),
+            img("hualien/IMG_7514.jpg", "Entrée des gorges"),
+            img("hualien/IMG_7519 3.jpg", "Falaises impressionnantes"),
+            img("hualien/IMG_7523.jpg", "Singes sur la route"),
+            img("hualien/IMG_7524.jpg", "En route pour l'aventure"),
+          ]
+        },
+        {
+          id: "taitung",
+          name: "Taitung",
+          date: "17 au 18 juin 2025",
+          lat: 22.756,
+          lng: 121.15,
+          history:
+            "Taitung est une région réputée pour ses espaces naturels préservés, ses rizières et son littoral spectaculaire. Elle offre certains des plus beaux panoramas de la côte est de Taïwan.",
+          feelings:
+            "Pour rejoindre Taitung, nous avons emprunté une route exceptionnelle longeant la mer, entre falaises et montagnes. L’eau turquoise contrastait avec la végétation luxuriante. On s’arrêtait à chaque point de vu pour admirer ces paysages. Sur place, nous avons découvert les campagnes à vélo et traversé de vastes cultures de riz. Les champs arboraient une couleur verte tirant légèrement vers le jaune, créant des paysages presque irréels.",
+          images: [
+            img("Taitung/IMG_5817.jpeg", "Route côtière"),
+            img("Taitung/IMG_5828.jpeg", "Panoramas de la côte est"),
+            img("Taitung/IMG_5834.jpeg", "Végétation luxuriante"),
+            img("Taitung/IMG_5850.jpeg", "Arrêt point de vue"),
+            img("Taitung/IMG_5855.jpeg", "Eau turquoise"),
+            img("Taitung/IMG_5864.jpeg", "Balade à vélo"),
+            img("Taitung/IMG_5899.jpeg", "Champs de riz verdoyants"),
+            img("Taitung/IMG_7540.jpg", "Cultures de riz"),
+            img("Taitung/IMG_7544.jpg", "Littoral spectaculaire"),
+            img("Taitung/IMG_7554.jpg", "Paysage presque irréel"),
+            img("Taitung/IMG_7575.JPG", "Mer turquoise"),
+            img("Taitung/IMG_7580.jpg", "Entre mer et montagnes"),
+            img("Taitung/IMG_7606.jpg", "Campagne à vélo"),
+          ]
+        },
+        {
+          id: "kenting",
+          name: "Kenting",
+          date: "19 au 21 juin 2025",
+          lat: 21.9483,
+          lng: 120.7972,
+          history:
+            "Située à l’extrémité sud de Taïwan, Kenting est l’une des stations balnéaires les plus populaires de l’île. Elle est connue pour ses plages, son climat tropical, ses sentiers de randonnée et son célèbre marché de nuit.",
+          feelings:
+            "Nous avons terminé notre road trip à Kenting. Entre randonnées et moments de détente sur la plage, nous avons pu profiter pleinement de l’ambiance estivale du sud de Taïwan. Le soir, nous avons découvert l’immense marché de nuit, très animé et fréquenté par de nombreux Taïwanais. Après ces quelques jours, il était déjà temps de reprendre la route vers le campus.",
+          images: [
+            img("Kenting/IMG_7616.jpg", "Plage de Kenting"),
+            img("Kenting/IMG_7619.jpg", "Randonnée côtière"),
+            img("Kenting/IMG_7636.jpg", "Climat tropical"),
+            img("Kenting/IMG_7647.jpg", "Détente sur la plage"),
+            img("Kenting/IMG_7651.jpg", "Ambiance estivale"),
+            img("Kenting/IMG_7665.jpg", "Marché de nuit animé"),
+            img("Kenting/IMG_7666.jpg", "Soirée à Kenting"),
+            img("Kenting/IMG_7676.jpg", "Retour vers le campus"),
+          ]
         },
       ],
     },
